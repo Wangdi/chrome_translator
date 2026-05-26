@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AI Translate</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="popup-header">
+      <span class="logo">🌐</span>
+      <h1>AI Translate</h1>
+    </header>
+
+    <main class="popup-main">
+      <button id="translatePageBtn" class="btn btn-primary">
+        Translate Page
+      </button>
+
+      <div class="form-group">
+        <label for="targetLang">Target Language</label>
+        <select id="targetLang">
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="ru">Русский</option>
+          <option value="pt">Português</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Service</label>
+        <div id="serviceName" class="service-name">Loading...</div>
+      </div>
+    </main>
+
+    <footer class="popup-footer">
+      <a href="../options/options.html" id="settingsLink">⚙️ Settings</a>
+    </footer>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
