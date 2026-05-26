@@ -1,0 +1,1 @@
+{"name": "ai-translate-extension", "version": "1.0.0", "description": "Chrome extension for AI-powered web page translation", "type": "module", "scripts": {"test": "node --experimental-vm-modules node_modules/jest/bin/jest.js", "test:watch": "npm test -- --watch"}, "devDependencies": {"jest": "^29.7.0"}, "dependencies": {"js-yaml": "^4.1.0"}}
