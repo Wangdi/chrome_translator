@@ -1,0 +1,34 @@
+# AI Translate Configuration Example
+# Copy this file and customize for your setup
+
+profiles:
+  # OpenAI API
+  - name: "OpenAI"
+    endpoint: "https://api.openai.com/v1"
+    api_key: "sk-your-openai-api-key"
+    model: "gpt-4o-mini"
+
+  # Ollama (local)
+  - name: "Ollama Local"
+    endpoint: "http://localhost:11434/v1"
+    model: "qwen2.5:7b"
+
+  # LM Studio (local)
+  - name: "LM Studio"
+    endpoint: "http://localhost:1234/v1"
+    model: "local-model"
+
+  # Azure OpenAI
+  - name: "Azure OpenAI"
+    endpoint: "https://your-resource.openai.azure.com/openai/deployments/your-deployment"
+    api_key: "your-azure-api-key"
+    model: "gpt-4"
+
+  # Custom OpenAI-compatible API
+  - name: "Custom API"
+    endpoint: "https://your-api.example.com/v1"
+    api_key: "your-api-key"
+    model: "your-model"
+
+# Which profile to use by default
+active_profile: "Ollama Local"
