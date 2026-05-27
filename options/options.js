@@ -2,7 +2,7 @@ import { ConfigManager } from '../lib/config.js';
 
 const configManager = new ConfigManager();
 
-async function loadSettings() {
+export async function loadSettings() {
   const settings = await chrome.storage.sync.get([
     'targetLanguage',
     'freeServiceType'
@@ -21,7 +21,7 @@ async function loadSettings() {
   }
 }
 
-function loadProfiles(yamlContent, activeProfileName) {
+export function loadProfiles(yamlContent, activeProfileName) {
   try {
     const config = configManager.parseYaml(yamlContent);
 
@@ -56,7 +56,7 @@ function loadProfiles(yamlContent, activeProfileName) {
   }
 }
 
-async function saveSettings() {
+export async function saveSettings() {
   const targetLanguage = document.getElementById('defaultTargetLang').value;
   const freeServiceType = document.getElementById('freeService').value;
   const activeProfile = document.getElementById('activeProfile').value;
@@ -77,7 +77,7 @@ async function saveSettings() {
   setTimeout(() => { status.textContent = ''; }, 2000);
 }
 
-async function pasteConfig() {
+export async function pasteConfig() {
   const content = prompt('Paste your YAML config content:');
   if (content) {
     await chrome.storage.local.set({ configContent: content });
@@ -85,7 +85,7 @@ async function pasteConfig() {
   }
 }
 
-async function init() {
+export async function init() {
   await loadSettings();
 
   document.getElementById('pasteConfigBtn').addEventListener('click', pasteConfig);
