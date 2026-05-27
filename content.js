@@ -229,3 +229,27 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 console.log('AI Translate content script loaded');
+
+// Export functions for testing
+export {
+  getTargetLanguage,
+  translateText,
+  createTranslationElement,
+  createLoadingElement,
+  showNotification,
+  translateSelection,
+  translatePage
+};
+
+// Test helper functions
+export function resetIsTranslating() {
+  isTranslating = false;
+}
+
+export function getTranslatedElements() {
+  return [...translatedElements];
+}
+
+export function clearTranslatedElements() {
+  translatedElements = [];
+}
