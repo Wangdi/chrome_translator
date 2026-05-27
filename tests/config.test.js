@@ -96,4 +96,43 @@ profiles:
       expect(() => manager.validateProfile(invalidProfile)).toThrow('model is required');
     });
   });
+
+  describe('getConfig', () => {
+    it('should return the parsed config', () => {
+      const manager = new ConfigManager();
+      const yaml = `
+profiles:
+  - name: "OpenAI"
+    endpoint: "https://api.openai.com/v1"
+    api_key: "sk-test"
+    model: "gpt-4o-mini"
+active_profile: "OpenAI"
+`;
+      manager.parseYaml(yaml);
+      const config = manager.getConfig();
+
+      expect(config).toBeDefined();
+      expect(config.profiles).toHaveLength(1);
+      expect(config.active_profile).toBe('OpenAI');
+    });
+
+    it('should return null if no config parsed', () => {
+      const manager = new ConfigManager();
+      expect(manager.getConfig()).toBeNull();
+    });
+
+    it('should return the same config object reference', () => {
+      const manager = new ConfigManager();
+      manager.parseYaml(`
+profiles:
+  - name: "Test"
+    endpoint: "https://api.example.com"
+    model: "model"
+`);
+      const config1 = manager.getConfig();
+      const config2 = manager.getConfig();
+
+      expect(config1).toBe(config2);
+    });
+  });
 });
